@@ -1,0 +1,491 @@
+{
+  "stamp": "runs_summary_20261217_104440",
+  "cases": {
+    "1": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/p2p/01_512mb/runs/20261217_104440_72oz7e43",
+      "exit_code": 0,
+      "elapsed": 4205.565716301001,
+      "summary": {
+        "benchmark": "01_512mb",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 256,
+        "completed_flows": 256,
+        "simulation_time_ns": 27700000.0,
+        "makespan_ns": 27628547.92,
+        "critical_flow_id": 114,
+        "average_flow_completion_time_ns": 14035588.609445313,
+        "max_flow_completion_time_ns": 27628547.92,
+        "traffic_sha256": "9d12f9fc49843dc25c4f6b716b7044eb0ab2ab32dab7e44659eb113fb8f0c535"
+      }
+    },
+    "2": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/p2p/02_20mb/runs/20261217_104440_003b90zm",
+      "exit_code": 0,
+      "elapsed": 136.56008732400005,
+      "summary": {
+        "benchmark": "02_20mb",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 256,
+        "completed_flows": 256,
+        "simulation_time_ns": 1100000.0,
+        "makespan_ns": 1080428.291,
+        "critical_flow_id": 186,
+        "average_flow_completion_time_ns": 555685.5995585937,
+        "max_flow_completion_time_ns": 1080428.291,
+        "traffic_sha256": "a6e336035b7074a30bc1e6c33e4f22fd08b83abb6a7f803c0f79ec360bb385f2"
+      }
+    },
+    "3": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/p2p/03_1mb/runs/20261217_104440_3nebp8mv",
+      "exit_code": 0,
+      "elapsed": 6.805256235999877,
+      "summary": {
+        "benchmark": "03_1mb",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 256,
+        "completed_flows": 256,
+        "simulation_time_ns": 100000.0,
+        "makespan_ns": 56557.561,
+        "critical_flow_id": 186,
+        "average_flow_completion_time_ns": 30548.4511796875,
+        "max_flow_completion_time_ns": 56557.561,
+        "traffic_sha256": "53729db74582bd90f3b34e6bff0a5e6d6c6851066a1ca81887553994bc347f79"
+      }
+    },
+    "4": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2all/04_1gb_total/runs/20261217_130140_60ml15_j",
+      "exit_code": 1,
+      "elapsed": 4559.254352225,
+      "summary": {
+        "benchmark": "04_1gb_total",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 261632,
+        "completed_flows": 0,
+        "simulation_time_ns": 1000000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "f3f9e9d9aaeaabf2003e9f66a17af65dac1fe9cae28b0ea2e3fe4b3934bff5bf"
+      }
+    },
+    "5": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2all/05_128mb_total/runs/20261217_130140_zhonp_kc",
+      "exit_code": 1,
+      "elapsed": 4658.750757956999,
+      "summary": {
+        "benchmark": "05_128mb_total",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 261632,
+        "completed_flows": 0,
+        "simulation_time_ns": 1000000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "7999b2faf94e627a90a43e9b675839b0e706dc92d38c8608d6a7b5bbcfed55d1"
+      }
+    },
+    "6": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2all/06_16mb_total/runs/20261217_115448_jn0niu6m",
+      "exit_code": 0,
+      "elapsed": 1989.1440043830007,
+      "summary": {
+        "benchmark": "06_16mb_total",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 261632,
+        "completed_flows": 261632,
+        "simulation_time_ns": 300000.0,
+        "makespan_ns": 218636.534,
+        "critical_flow_id": 206266,
+        "average_flow_completion_time_ns": 194995.28720437104,
+        "max_flow_completion_time_ns": 218636.534,
+        "traffic_sha256": "c1791767e1d631cda0fbc80a441aa5e85f1f0a2faa96643791e26db6f99a24af"
+      }
+    },
+    "7": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/07_64k_ep128/runs/20261217_141739_zko26z5d",
+      "exit_code": 1,
+      "elapsed": 92.58803001300112,
+      "summary": {
+        "benchmark": "07_64k_ep128",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 1015,
+        "completed_flows": 9,
+        "simulation_time_ns": 400000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "083f27b1d46ec82443310773ee1f6ace585ddb7accde03af72827cecce371dea"
+      }
+    },
+    "8": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/08_64k_ep256/runs/20261217_141911_ly_49qw4",
+      "exit_code": 1,
+      "elapsed": 309.0164574240007,
+      "summary": {
+        "benchmark": "08_64k_ep256",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 2041,
+        "completed_flows": 14,
+        "simulation_time_ns": 500000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "befc16be21cb2b95c3ea58e0ff7eebe3e61a6835e3c3d3ad7d36b704540b8c04"
+      }
+    },
+    "9": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/09_64k_ep512/runs/20261217_141918_i3go1cdh",
+      "exit_code": 1,
+      "elapsed": 449.9982375420004,
+      "summary": {
+        "benchmark": "09_64k_ep512",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 4093,
+        "completed_flows": 24,
+        "simulation_time_ns": 300000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "b437519c52db9ff9011b15e26b92db61b86c9196e541c3d34d1b488b18d63c43"
+      }
+    },
+    "10": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/10_128k_ep128/runs/20261217_142420_f68x_e3v",
+      "exit_code": 1,
+      "elapsed": 115.62534350799979,
+      "summary": {
+        "benchmark": "10_128k_ep128",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 1015,
+        "completed_flows": 3,
+        "simulation_time_ns": 500000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "32d7f65ff28f5f763533500e6dda45f44d2a7a2538c4cc2c51ebdaa6931e472e"
+      }
+    },
+    "11": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/11_128k_ep256/runs/20261217_142616_h8hy1p58",
+      "exit_code": 1,
+      "elapsed": 239.42294659799882,
+      "summary": {
+        "benchmark": "11_128k_ep256",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 2042,
+        "completed_flows": 4,
+        "simulation_time_ns": 400000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "150b93172240f82f574167ae50842695b9a83f6de11ed6e433f528ea7c9b8488"
+      }
+    },
+    "12": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/12_128k_ep512/runs/20261217_142648_myd1m3tf",
+      "exit_code": 1,
+      "elapsed": 575.1974479220007,
+      "summary": {
+        "benchmark": "12_128k_ep512",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 4085,
+        "completed_flows": 12,
+        "simulation_time_ns": 400000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "b7bca4a73fbfd73edb1cdfa5fc72e9f555d4e90bfccc31dc6db1d662dcc3577f"
+      }
+    },
+    "13": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/13_256k_ep128/runs/20261217_143015_sofv___8",
+      "exit_code": 1,
+      "elapsed": 113.68602324199674,
+      "summary": {
+        "benchmark": "13_256k_ep128",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 1017,
+        "completed_flows": 0,
+        "simulation_time_ns": 500000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "988a9b83cfe13bf788e17c4f30a28fbcee4493d2ef3da5fb2cfbe10fc120608a"
+      }
+    },
+    "14": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/14_256k_ep256/runs/20261217_143209_2msr1pcl",
+      "exit_code": 1,
+      "elapsed": 173.74536217700006,
+      "summary": {
+        "benchmark": "14_256k_ep256",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 2038,
+        "completed_flows": 0,
+        "simulation_time_ns": 300000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "f247c7d8e50afa0ecc61b285e77c2734a62ede9cc25a9a59cd11b488b52c8fd6"
+      }
+    },
+    "15": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/sender_split/15_256k_ep512/runs/20261217_143503_l59expyv",
+      "exit_code": 1,
+      "elapsed": 576.9631092279997,
+      "summary": {
+        "benchmark": "15_256k_ep512",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 4088,
+        "completed_flows": 5,
+        "simulation_time_ns": 400000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "32f251e032a0bf07f37795460d888ec0d936b8c0ef95d86d1db74aadbab49379"
+      }
+    },
+    "16": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/16_bs256_ep128/runs/20261217_123406_qza4092o",
+      "exit_code": 0,
+      "elapsed": 618.4310640309996,
+      "summary": {
+        "benchmark": "16_bs256_ep128",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 260072,
+        "completed_flows": 260072,
+        "simulation_time_ns": 300000.0,
+        "makespan_ns": 208023.646,
+        "critical_flow_id": 58684,
+        "average_flow_completion_time_ns": 162113.33731111,
+        "max_flow_completion_time_ns": 208023.646,
+        "traffic_sha256": "29d5d7595b97ba259ed980cf161b7caec1f5b8e62d98241e3a31c83c0c036f6c"
+      }
+    },
+    "17": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/17_bs256_ep256/runs/20261217_143625_6vdmgu71",
+      "exit_code": 0,
+      "elapsed": 1441.3231122200013,
+      "summary": {
+        "benchmark": "17_bs256_ep256",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 522270,
+        "completed_flows": 522270,
+        "simulation_time_ns": 300000.0,
+        "makespan_ns": 209441.705,
+        "critical_flow_id": 128451,
+        "average_flow_completion_time_ns": 160986.3230091045,
+        "max_flow_completion_time_ns": 209441.705,
+        "traffic_sha256": "919192b8f1cb1e1177a9d937736c585a04b16141d68808192ef2eede40940aaf"
+      }
+    },
+    "18": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/18_bs256_ep512/runs/20261217_144444_rix24924",
+      "exit_code": 137,
+      "elapsed": 180.29685883799903,
+      "summary": {
+        "benchmark": "18_bs256_ep512",
+        "simulation_status": "failed",
+        "exit_code": 137,
+        "total_flows": 1046453,
+        "completed_flows": 0,
+        "simulation_time_ns": null,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "2fde0b38b64a82d7757c970c923cc2e786172acffe1822f7a2db8cb40712688a"
+      }
+    },
+    "19": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/19_bs128_ep128/runs/20261217_144741_9vx014kr",
+      "exit_code": 0,
+      "elapsed": 161.26637429900074,
+      "summary": {
+        "benchmark": "19_bs128_ep128",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 130024,
+        "completed_flows": 130024,
+        "simulation_time_ns": 200000.0,
+        "makespan_ns": 109009.664,
+        "critical_flow_id": 36582,
+        "average_flow_completion_time_ns": 81072.77163295238,
+        "max_flow_completion_time_ns": 109009.664,
+        "traffic_sha256": "a956800bb7a67e0fab5390f04036e37e428c03bd294abdf426e585ea1893bf60"
+      }
+    },
+    "20": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/20_bs128_ep256/runs/20261217_145022_hcymlzwm",
+      "exit_code": 0,
+      "elapsed": 431.3564345270024,
+      "summary": {
+        "benchmark": "20_bs128_ep256",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 261075,
+        "completed_flows": 261075,
+        "simulation_time_ns": 200000.0,
+        "makespan_ns": 108599.368,
+        "critical_flow_id": 33532,
+        "average_flow_completion_time_ns": 80740.91376179259,
+        "max_flow_completion_time_ns": 108599.368,
+        "traffic_sha256": "882831359865f99a7ab45a0e208513165c43a0e9339ebe24ae58720a04e1e3c8"
+      }
+    },
+    "21": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/21_bs128_ep512/runs/20261217_145735_8at4hixc",
+      "exit_code": 0,
+      "elapsed": 1473.686923631998,
+      "summary": {
+        "benchmark": "21_bs128_ep512",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 523274,
+        "completed_flows": 523274,
+        "simulation_time_ns": 200000.0,
+        "makespan_ns": 109563.728,
+        "critical_flow_id": 165526,
+        "average_flow_completion_time_ns": 80936.25345922404,
+        "max_flow_completion_time_ns": 109563.728,
+        "traffic_sha256": "9e4fae9372eaf32bab51c3606f89a5dd9143a2476ce78af194e9ea9cd7e59048"
+      }
+    },
+    "22": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/22_bs64_ep128/runs/20261217_150025_a_dspafe",
+      "exit_code": 0,
+      "elapsed": 57.031342845002655,
+      "summary": {
+        "benchmark": "22_bs64_ep128",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 65031,
+        "completed_flows": 65031,
+        "simulation_time_ns": 100000.0,
+        "makespan_ns": 55801.379,
+        "critical_flow_id": 28854,
+        "average_flow_completion_time_ns": 41036.25413093755,
+        "max_flow_completion_time_ns": 55801.379,
+        "traffic_sha256": "3a936ea7088acc3e174891727b57a11e17478ebbf47de9935876414a34bef460"
+      }
+    },
+    "23": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/23_bs64_ep256/runs/20261217_150122_hovwn13x",
+      "exit_code": 0,
+      "elapsed": 181.7118540320007,
+      "summary": {
+        "benchmark": "23_bs64_ep256",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 130569,
+        "completed_flows": 130569,
+        "simulation_time_ns": 100000.0,
+        "makespan_ns": 58578.651,
+        "critical_flow_id": 36636,
+        "average_flow_completion_time_ns": 41240.75923949023,
+        "max_flow_completion_time_ns": 58578.651,
+        "traffic_sha256": "e97bd94f81611ed9a6e35d4fa1427895796adde4c297d1e55a8f2267ca3aba8f"
+      }
+    },
+    "24": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/all2allv/token_routing/24_bs64_ep512/runs/20261217_150424_pot2o6es",
+      "exit_code": 0,
+      "elapsed": 553.5735584450013,
+      "summary": {
+        "benchmark": "24_bs64_ep512",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 261617,
+        "completed_flows": 261617,
+        "simulation_time_ns": 100000.0,
+        "makespan_ns": 59962.366,
+        "critical_flow_id": 82325,
+        "average_flow_completion_time_ns": 42085.88751550931,
+        "max_flow_completion_time_ns": 59962.366,
+        "traffic_sha256": "d77359ef24d2062e69a2a392f717b865a1974efc5e378acad72e6ea16adec8c4"
+      }
+    },
+    "25": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/mixed/25_64k_kv_1g/runs/20261217_151337_5fbz8lj4",
+      "exit_code": 1,
+      "elapsed": 1066.6527639730011,
+      "summary": {
+        "benchmark": "25_64k_kv_1g",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 4090,
+        "completed_flows": 6,
+        "simulation_time_ns": 300000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "68ffe9356eba3eac05a560acef3408b95e28d43e2dd07ac5fb91bf91c39b729d"
+      }
+    },
+    "26": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/mixed/26_64k_kv_512m/runs/20261217_152206_896j_e5p",
+      "exit_code": 1,
+      "elapsed": 1019.5472180880024,
+      "summary": {
+        "benchmark": "26_64k_kv_512m",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 4090,
+        "completed_flows": 6,
+        "simulation_time_ns": 300000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "8d52d1cefc904c2d8a1c4b30f953132b2726bcfebf3fc24434a0664f1c5676b6"
+      }
+    },
+    "27": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/mixed/27_64k_kv_16k_dsa/runs/20261217_153124_vvwmo987",
+      "exit_code": 1,
+      "elapsed": 249.53564262800137,
+      "summary": {
+        "benchmark": "27_64k_kv_16k_dsa",
+        "simulation_status": "failed",
+        "exit_code": 1,
+        "total_flows": 4088,
+        "completed_flows": 2057,
+        "simulation_time_ns": 400000.0,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "53eea8eb4e4b307843801007a716c0b42679ed83df9deb7a2a107a6c99e0c7c1"
+      }
+    }
+  }
+}
