@@ -486,6 +486,61 @@
         "max_flow_completion_time_ns": null,
         "traffic_sha256": "53eea8eb4e4b307843801007a716c0b42679ed83df9deb7a2a107a6c99e0c7c1"
       }
+    },
+    "28": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/mixed/28_bs256_kv_1g/runs/20261218_085738_f4z68cyn",
+      "exit_code": 134,
+      "elapsed": 24833.583072213998,
+      "summary": {
+        "benchmark": "28_bs256_kv_1g",
+        "simulation_status": "failed",
+        "exit_code": 134,
+        "total_flows": 524226,
+        "completed_flows": 503145,
+        "simulation_time_ns": null,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "468d85ae104acd97fc2a790291f123a475673fc17dd4408f2c09c126122c738c",
+        "error": "invalid literal for int() with base 10: ''"
+      }
+    },
+    "29": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/mixed/29_bs256_kv_512m/runs/20261218_085738_g06tt6na",
+      "exit_code": 134,
+      "elapsed": 24676.823465403002,
+      "summary": {
+        "benchmark": "29_bs256_kv_512m",
+        "simulation_status": "failed",
+        "exit_code": 134,
+        "total_flows": 524320,
+        "completed_flows": 519299,
+        "simulation_time_ns": null,
+        "makespan_ns": null,
+        "critical_flow_id": null,
+        "average_flow_completion_time_ns": null,
+        "max_flow_completion_time_ns": null,
+        "traffic_sha256": "bbec22f5e7f451728df5436bca27a1f5b5f8d18927bb734423d975da1f206655"
+      }
+    },
+    "30": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/mixed/30_bs256_kv_16k_dsa/runs/20261218_154855_a6q8tf_n",
+      "exit_code": 0,
+      "elapsed": 1205.3766528009983,
+      "summary": {
+        "benchmark": "30_bs256_kv_16k_dsa",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 524275,
+        "completed_flows": 524275,
+        "simulation_time_ns": 300000.0,
+        "makespan_ns": 212518.94,
+        "critical_flow_id": 61176,
+        "average_flow_completion_time_ns": 161934.04260636115,
+        "max_flow_completion_time_ns": 212518.94,
+        "traffic_sha256": "365c58ef835701e4275ecd9f46bac72885a807b3f6f14d97731ba10628db4eee"
+      }
     }
   }
 }

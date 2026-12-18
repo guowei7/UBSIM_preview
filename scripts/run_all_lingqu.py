@@ -296,7 +296,12 @@ def main() -> int:
                         help="result index CSV path (default: <summary_result>/runs_summary_<time>/runs_summary.csv)")
     parser.add_argument("--resume", nargs="?", const="latest", metavar="SUMMARY_DIR",
                         help="resume an interrupted run (default: latest summary_result directory)")
+    parser.add_argument("--skip-failed", "--ignore-failed", action="store_true",
+                        dest="skip_failed",
+                        help="with --resume, skip previously failed cases and run unstarted cases")
     args = parser.parse_args()
+    if args.skip_failed and args.resume is None:
+        parser.error("--skip-failed requires --resume")
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     if args.timeout is not None and not 0 < args.timeout < float("inf"):
@@ -326,7 +331,10 @@ def main() -> int:
     index = args.index or summary_dir / "runs_summary.csv"
 
     results = load_progress(progress_path, cases) if resume_dir is not None else {}
-    skipped_ids = {case_id for case_id, result in results.items() if is_success(result)}
+    succeeded_ids = {case_id for case_id, result in results.items() if is_success(result)}
+    ignored_ids = ({case_id for case_id in results if case_id not in succeeded_ids}
+                   if args.skip_failed else set())
+    skipped_ids = succeeded_ids | ignored_ids
     pending = deque((case_id, case) for case_id, case in cases if case_id not in skipped_ids)
 
     log_file = (summary_dir / "std_out.log").open(
@@ -352,12 +360,17 @@ def main() -> int:
     try:
         if resume_dir is not None:
             print(f"\n===== 续跑 {datetime.now():%Y-%m-%d %H:%M:%S} "
-                  f"(已有成功 {len(skipped_ids)}/30) =====", flush=True)
+                  f"(已有成功 {len(succeeded_ids)}/30，忽略失败 {len(ignored_ids)} 个) =====",
+                  flush=True)
         print(f"结果目录：{display_path(summary_dir)}", flush=True)
         print(f"共 {len(cases)} 个案例，并行度 {args.jobs}，本次待执行 {len(pending)} 个", flush=True)
         for case_id, case in cases:
-            if case_id in skipped_ids:
+            if case_id in succeeded_ids:
                 print(f"[跳过 {case_id:02d}/30] {case.name} 已完成 "
+                      f"-> {display_path(results[case_id].result_dir)}", flush=True)
+            elif case_id in ignored_ids:
+                print(f"[忽略失败 {case_id:02d}/30] {case.name} "
+                      f"exit={results[case_id].exit_code} "
                       f"-> {display_path(results[case_id].result_dir)}", flush=True)
         started = time.monotonic()
         in_flight = {}
