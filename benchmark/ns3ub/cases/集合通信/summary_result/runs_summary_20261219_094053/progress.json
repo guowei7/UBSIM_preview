@@ -1,0 +1,59 @@
+{
+  "stamp": "20261219_094053",
+  "cases": {
+    "1": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/p2p/01_512mb/runs/20261219_094053_1sd4nttl",
+      "exit_code": 0,
+      "elapsed": 3569.309032594,
+      "summary": {
+        "benchmark": "01_512mb",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 256,
+        "completed_flows": 256,
+        "simulation_time_ns": 33100000.0,
+        "makespan_ns": 33088888.198,
+        "critical_flow_id": 147,
+        "average_flow_completion_time_ns": 15266320.674875,
+        "max_flow_completion_time_ns": 33088888.198,
+        "traffic_sha256": "9d12f9fc49843dc25c4f6b716b7044eb0ab2ab32dab7e44659eb113fb8f0c535"
+      }
+    },
+    "2": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/p2p/02_20mb/runs/20261219_094053_gpmwkgop",
+      "exit_code": 0,
+      "elapsed": 123.004673249,
+      "summary": {
+        "benchmark": "02_20mb",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 256,
+        "completed_flows": 256,
+        "simulation_time_ns": 1300000.0,
+        "makespan_ns": 1278957.045,
+        "critical_flow_id": 147,
+        "average_flow_completion_time_ns": 594852.4320664062,
+        "max_flow_completion_time_ns": 1278957.045,
+        "traffic_sha256": "a6e336035b7074a30bc1e6c33e4f22fd08b83abb6a7f803c0f79ec360bb385f2"
+      }
+    },
+    "3": {
+      "result_dir": "benchmark/ns3ub/cases/集合通信/p2p/03_1mb/runs/20261219_094256_v3riymtn",
+      "exit_code": 0,
+      "elapsed": 7.075860465999995,
+      "summary": {
+        "benchmark": "03_1mb",
+        "simulation_status": "success",
+        "exit_code": 0,
+        "total_flows": 256,
+        "completed_flows": 256,
+        "simulation_time_ns": 100000.0,
+        "makespan_ns": 56551.511,
+        "critical_flow_id": 186,
+        "average_flow_completion_time_ns": 30579.87997265625,
+        "max_flow_completion_time_ns": 56551.511,
+        "traffic_sha256": "53729db74582bd90f3b34e6bff0a5e6d6c6851066a1ca81887553994bc347f79"
+      }
+    }
+  }
+}

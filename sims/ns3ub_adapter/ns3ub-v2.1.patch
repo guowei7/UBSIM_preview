@@ -1,5 +1,5 @@
 diff --git a/src/unified-bus/examples/ub-case-runner.cc b/src/unified-bus/examples/ub-case-runner.cc
-index 85bca92..9e59126 100644
+index 85bca92..c4649f5 100644
 --- a/src/unified-bus/examples/ub-case-runner.cc
 +++ b/src/unified-bus/examples/ub-case-runner.cc
 @@ -48,6 +48,7 @@ struct QuickExampleOptions
@@ -10,22 +10,66 @@ index 85bca92..9e59126 100644
      uint32_t stopMs = 0;
      uint32_t rngRun = 10;
      std::string configPath;
-@@ -959,6 +960,14 @@ bool HandleAttributeQuery(int argc, char* argv[])
+@@ -959,6 +960,58 @@ bool HandleAttributeQuery(int argc, char* argv[])
  QuickExampleOptions ParseOptions(int argc, char* argv[])
  {
      QuickExampleOptions options;
 +    // Preserve whitespace in the runner's path (CommandLine parses strings as tokens).
-+    if (argc == 3 && std::string(argv[1]) == "--standalone")
++    if (argc >= 3 && std::string(argv[1]) == "--standalone")
 +    {
 +        options.standalone = true;
 +        options.configPath = NormalizeCasePath(argv[2]);
++        for (int i = 3; i < argc; ++i)
++        {
++            std::string arg = argv[i];
++            std::string value;
++            if (arg == "--mtp-threads")
++            {
++                if (i + 1 >= argc)
++                {
++                    std::cerr << "--mtp-threads requires a value" << std::endl;
++                    std::exit(1);
++                }
++                value = argv[++i];
++            }
++            else if (arg.rfind("--mtp-threads=", 0) == 0)
++            {
++                value = arg.substr(std::string("--mtp-threads=").size());
++            }
++            else
++            {
++                std::cerr << "Unknown standalone option: " << arg << std::endl;
++                std::exit(1);
++            }
++            uint64_t threads = 0;
++            for (char c : value)
++            {
++                if (!std::isdigit(static_cast<unsigned char>(c)))
++                {
++                    std::cerr << "Invalid --mtp-threads value: " << value << std::endl;
++                    std::exit(1);
++                }
++                threads = threads * 10 + static_cast<uint64_t>(c - '0');
++                if (threads > 0xFFFFFFFFULL)
++                {
++                    std::cerr << "Invalid --mtp-threads value: " << value << std::endl;
++                    std::exit(1);
++                }
++            }
++            if (value.empty())
++            {
++                std::cerr << "Invalid --mtp-threads value: " << value << std::endl;
++                std::exit(1);
++            }
++            options.mtpThreads = static_cast<uint32_t>(threads);
++        }
 +        UbTrafficGen::Get()->OpenFlowEvents(options.configPath + "/flow_events.csv");
 +        return options;
 +    }
      std::string casePathArg;
      std::string positionalCasePath;
      CommandLine cmd;
-@@ -1162,6 +1171,7 @@ PhaseTiming RunScenario(const QuickExampleOptions& options,
+@@ -1162,6 +1215,7 @@ PhaseTiming RunScenario(const QuickExampleOptions& options,
          Simulator::Stop(MilliSeconds(options.stopMs));
      }
      Simulator::Run();
@@ -33,7 +77,7 @@ index 85bca92..9e59126 100644
      timing.simulationEnd = std::chrono::high_resolution_clock::now();
  
      const std::string runtimeStorageSnapshotPath =
-@@ -1177,7 +1187,11 @@ PhaseTiming RunScenario(const QuickExampleOptions& options,
+@@ -1177,7 +1231,11 @@ PhaseTiming RunScenario(const QuickExampleOptions& options,
  
      UbUtils::Get()->PrintTimestamp("[run] Simulation finished.");
      timing.traceStart = std::chrono::high_resolution_clock::now();
@@ -226,7 +270,7 @@ index 9178021..c01ef30 100644
      std::vector<InPortProcessingEvent> m_inPortProcessingEvents;
      uint32_t m_forcedInPortEventResidue = 0;
 diff --git a/src/unified-bus/model/ub-traffic-gen.cc b/src/unified-bus/model/ub-traffic-gen.cc
-index 490a559..68920d1 100644
+index 490a559..13383b2 100644
 --- a/src/unified-bus/model/ub-traffic-gen.cc
 +++ b/src/unified-bus/model/ub-traffic-gen.cc
 @@ -373,7 +373,12 @@ UbTrafficGen::ConvertToRuntimeTask(const TrafficRecordView& record)
@@ -243,7 +287,7 @@ index 490a559..68920d1 100644
      task.phaseId = record.phaseId;
      task.priority = record.priority;
      task.delay = ParseDelayLocked(record.delay);
-@@ -987,6 +992,24 @@ UbTrafficGen::SetInitialTaskStartOffsetWindow(Time window, uint32_t seed)
+@@ -987,6 +992,38 @@ UbTrafficGen::SetInitialTaskStartOffsetWindow(Time window, uint32_t seed)
      m_initialTaskStartOffsetSeed = seed;
  }
  
@@ -260,7 +304,21 @@ index 490a559..68920d1 100644
 +{
 +    if (m_flowEvents.is_open())
 +    {
-+        m_flowEvents << "simulation_end,," << Simulator::Now().GetPicoSeconds() << '\n';
++        Time simulationEnd = TimeStep(0);
++#ifdef NS3_MTP
++        if (MtpInterface::isPartitioned())
++        {
++            for (uint32_t i = 0; i < MtpInterface::GetSize(); ++i)
++            {
++                simulationEnd = std::max(simulationEnd, MtpInterface::GetSystem(i)->Now());
++            }
++        }
++        else
++#endif
++        {
++            simulationEnd = Simulator::Now();
++        }
++        m_flowEvents << "simulation_end,," << simulationEnd.GetPicoSeconds() << '\n';
 +        m_flowEvents.close();
 +    }
 +}
@@ -268,7 +326,7 @@ index 490a559..68920d1 100644
  void
  UbTrafficGen::EnableCanonicalOutput(std::string path, uint32_t rank)
  {
-@@ -1001,6 +1024,10 @@ void
+@@ -1001,6 +1038,10 @@ void
  UbTrafficGen::RecordCanonicalEvent(const std::string& type, const RuntimeTask& task)
  {
      std::lock_guard<std::mutex> lock(m_mutex);
@@ -279,7 +337,7 @@ index 490a559..68920d1 100644
      if (!m_canonicalOutputEnabled || !ShouldRecordCanonicalEventLocked(task)) {
          return;
      }
-@@ -1092,6 +1119,10 @@ UbTrafficGen::ApplyTaskCompletion(uint32_t taskId)
+@@ -1092,6 +1133,10 @@ UbTrafficGen::ApplyTaskCompletion(uint32_t taskId)
          NS_ABORT_MSG_IF(completedTask == nullptr, "Unknown completed taskId " << taskId);
  
          *state = TaskState::COMPLETED;
@@ -290,7 +348,7 @@ index 490a559..68920d1 100644
          RecordCanonicalCompletionLocked(*completedTask);
          NS_LOG_DEBUG("Task " << taskId << " completion visible");
  
-@@ -1553,6 +1584,16 @@ UbTrafficGen::StartTask(Ptr<UbApp> app, RuntimeTask task)
+@@ -1553,6 +1598,16 @@ UbTrafficGen::StartTask(Ptr<UbApp> app, RuntimeTask task)
      }
  
      RecordCanonicalEvent("START", task);

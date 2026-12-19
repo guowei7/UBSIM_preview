@@ -1,0 +1,4 @@
+case_id,case_name,topology_name,topology_file,case_dir,result_dir,exit_code,simulation_status,completed_flows,total_flows,simulation_time_ns,makespan_ns,average_flow_completion_time_ns
+1,01_512mb,lingqu_512_800g,benchmark/ns3ub/cases/topoexample/lingqu_512_800g/topology.csv,benchmark/ns3ub/cases/集合通信/p2p/01_512mb,benchmark/ns3ub/cases/集合通信/p2p/01_512mb/runs/20261219_094053_1sd4nttl,0,success,256,256,33100000.0,33088888.198,15266320.674875
+2,02_20mb,lingqu_512_800g,benchmark/ns3ub/cases/topoexample/lingqu_512_800g/topology.csv,benchmark/ns3ub/cases/集合通信/p2p/02_20mb,benchmark/ns3ub/cases/集合通信/p2p/02_20mb/runs/20261219_094053_gpmwkgop,0,success,256,256,1300000.0,1278957.045,594852.4320664062
+3,03_1mb,lingqu_512_800g,benchmark/ns3ub/cases/topoexample/lingqu_512_800g/topology.csv,benchmark/ns3ub/cases/集合通信/p2p/03_1mb,benchmark/ns3ub/cases/集合通信/p2p/03_1mb/runs/20261219_094256_v3riymtn,0,success,256,256,100000.0,56551.511,30579.87997265625

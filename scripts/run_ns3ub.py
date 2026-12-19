@@ -207,7 +207,7 @@ def write_results(run_dir: Path, benchmark: str, tasks: dict[int, TrafficTask],
     return exit_code
 
 
-def run(benchmark: Path, timeout: float | None) -> int:
+def run(benchmark: Path, timeout: float | None, mtp_threads: int = 0) -> int:
     missing = [name for name in REQUIRED_FILES if not (benchmark / name).is_file()]
     if missing:
         raise ValueError(f"{benchmark}: missing {', '.join(missing)}")
@@ -250,12 +250,16 @@ def run(benchmark: Path, timeout: float | None) -> int:
         shutil.copyfile(fault, trace / fault.name)
 
     working_dir, env = runtime_environment(binary)
-    print(f"NS-3-UB run: {run_dir}", flush=True)
+    command = [str(binary), "--standalone", str(trace)]
+    if mtp_threads:
+        command.append(f"--mtp-threads={mtp_threads}")
+    suffix = f" (MTP threads: {mtp_threads})" if mtp_threads > 1 else ""
+    print(f"NS-3-UB run: {run_dir}{suffix}", flush=True)
     error = None
     with (run_dir / "stdout.log").open("w") as stdout, (run_dir / "stderr.log").open("w") as stderr:
         try:
             with subprocess.Popen(
-                [str(binary), "--standalone", str(trace)], cwd=working_dir, env=env,
+                command, cwd=working_dir, env=env,
                 stdout=stdout, stderr=stderr, start_new_session=True,
             ) as process:
                 try:
@@ -301,13 +305,17 @@ def main() -> int:
     parser.add_argument("case", nargs="?", type=Path, help="NS-3-UB benchmark directory")
     parser.add_argument("--benchmark", type=Path, help="NS-3-UB benchmark directory")
     parser.add_argument("--timeout", type=float, help="optional wall-clock timeout in seconds")
+    parser.add_argument("--mtp-threads", type=int, default=0,
+                        help="MTP worker threads (0/1 disables, >=2 enables multi-threaded simulation)")
     args = parser.parse_args()
     if (args.case is None) == (args.benchmark is None):
         parser.error("provide one benchmark directory, as an argument or with --benchmark")
     if args.timeout is not None and not 0 < args.timeout < float("inf"):
         parser.error("--timeout must be a finite positive number")
+    if not 0 <= args.mtp_threads <= 0xFFFFFFFF:
+        parser.error("--mtp-threads must be between 0 and 4294967295")
     try:
-        return run((args.benchmark or args.case).expanduser().resolve(), args.timeout)
+        return run((args.benchmark or args.case).expanduser().resolve(), args.timeout, args.mtp_threads)
     except (OSError, ValueError) as error:
         parser.exit(2, f"{parser.prog}: {error}\n")
 

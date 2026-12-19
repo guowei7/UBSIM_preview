@@ -177,11 +177,13 @@ def terminate_processes(state: dict, lock: threading.Lock) -> None:
                 pass
 
 
-def execute(case_id: int, case: Path, timeout: float | None,
+def execute(case_id: int, case: Path, timeout: float | None, mtp_threads: int,
             lock: threading.Lock, state: dict) -> CaseResult | None:
     command = [sys.executable, str(RUNNER), str(case)]
     if timeout is not None:
         command.extend(["--timeout", str(timeout)])
+    if mtp_threads:
+        command.extend(["--mtp-threads", str(mtp_threads)])
     before = run_dirs(case)
     started = time.monotonic()
     with lock:
@@ -292,6 +294,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=2, help="parallel simulations (default: 2)")
     parser.add_argument("--timeout", type=float, help="wall-clock timeout per case in seconds")
+    parser.add_argument("--mtp-threads", type=int, default=0,
+                        help="MTP worker threads per simulation (0/1 disables, >=2 enables MTP)")
     parser.add_argument("--index", type=Path,
                         help="result index CSV path (default: <summary_result>/runs_summary_<time>/runs_summary.csv)")
     parser.add_argument("--resume", nargs="?", const="latest", metavar="SUMMARY_DIR",
@@ -306,6 +310,13 @@ def main() -> int:
         parser.error("--jobs must be positive")
     if args.timeout is not None and not 0 < args.timeout < float("inf"):
         parser.error("--timeout must be a finite positive number")
+    if not 0 <= args.mtp_threads <= 0xFFFFFFFF:
+        parser.error("--mtp-threads must be between 0 and 4294967295")
+    threads_per_sim = max(1, args.mtp_threads)
+    cpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1)
+    if args.jobs * threads_per_sim > cpus:
+        parser.error(f"--jobs * threads per simulation ({args.jobs} * {threads_per_sim} = "
+                     f"{args.jobs * threads_per_sim}) exceeds available CPUs ({cpus})")
     if not RUNNER.is_file():
         parser.error(f"missing runner: {RUNNER}")
 
@@ -363,7 +374,8 @@ def main() -> int:
                   f"(已有成功 {len(succeeded_ids)}/30，忽略失败 {len(ignored_ids)} 个) =====",
                   flush=True)
         print(f"结果目录：{display_path(summary_dir)}", flush=True)
-        print(f"共 {len(cases)} 个案例，并行度 {args.jobs}，本次待执行 {len(pending)} 个", flush=True)
+        print(f"共 {len(cases)} 个案例，并行度 {args.jobs}，MTP 线程数 {args.mtp_threads}，"
+              f"本次待执行 {len(pending)} 个", flush=True)
         for case_id, case in cases:
             if case_id in succeeded_ids:
                 print(f"[跳过 {case_id:02d}/30] {case.name} 已完成 "
@@ -377,7 +389,8 @@ def main() -> int:
         while pending or in_flight:
             while pending and len(in_flight) < args.jobs and not stop_event.is_set():
                 case_id, case = pending.popleft()
-                future = pool.submit(execute, case_id, case, args.timeout, lock, state)
+                future = pool.submit(execute, case_id, case, args.timeout, args.mtp_threads,
+                                     lock, state)
                 in_flight[future] = (case_id, case)
             if not in_flight:
                 break

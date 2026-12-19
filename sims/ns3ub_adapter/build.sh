@@ -30,7 +30,7 @@ cd "$work"
 export GIT_CEILING_DIRECTORIES="$base"
 git apply "$adapter/ns3ub-v2.1.patch"
 cmake -S . -B cmake-cache -DCMAKE_BUILD_TYPE=Release -DNS3_WARNINGS_AS_ERRORS=OFF \
-    -DNS3_ENABLED_MODULES=unified-bus -DNS3_STATIC="$static" \
+    -DNS3_ENABLED_MODULES=unified-bus -DNS3_STATIC="$static" -DNS3_MTP=ON \
     -DNS3_GSL=OFF -DNS3_SQLITE=OFF -DNS3_GTK3=OFF
 cmake --build cmake-cache --target scratch_ub-quick-example --parallel "${JOBS:-4}"
 host=(build/scratch/*-ub-quick-example)
