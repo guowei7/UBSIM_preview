@@ -10,7 +10,16 @@ index 85bca92..c4649f5 100644
      uint32_t stopMs = 0;
      uint32_t rngRun = 10;
      std::string configPath;
-@@ -959,6 +960,58 @@ bool HandleAttributeQuery(int argc, char* argv[])
+@@ -586,4 +587,7 @@
+     }
+     UbUtils::Get()->CreateTp(configPath + "/transport_channel.csv");
+-    UbUtils::Get()->CreateDefaultCtpEntities();
++    if (!options.standalone)
++    {
++        UbUtils::Get()->CreateDefaultCtpEntities();
++    }
+     UbUtils::Get()->TopoTraceConnect();
+@@ -959,6 +963,58 @@ bool HandleAttributeQuery(int argc, char* argv[])
  QuickExampleOptions ParseOptions(int argc, char* argv[])
  {
      QuickExampleOptions options;
@@ -69,7 +78,7 @@ index 85bca92..c4649f5 100644
      std::string casePathArg;
      std::string positionalCasePath;
      CommandLine cmd;
-@@ -1162,6 +1215,7 @@ PhaseTiming RunScenario(const QuickExampleOptions& options,
+@@ -1162,6 +1218,7 @@ PhaseTiming RunScenario(const QuickExampleOptions& options,
          Simulator::Stop(MilliSeconds(options.stopMs));
      }
      Simulator::Run();
@@ -77,7 +86,7 @@ index 85bca92..c4649f5 100644
      timing.simulationEnd = std::chrono::high_resolution_clock::now();
  
      const std::string runtimeStorageSnapshotPath =
-@@ -1177,7 +1231,11 @@ PhaseTiming RunScenario(const QuickExampleOptions& options,
+@@ -1177,7 +1234,11 @@ PhaseTiming RunScenario(const QuickExampleOptions& options,
  
      UbUtils::Get()->PrintTimestamp("[run] Simulation finished.");
      timing.traceStart = std::chrono::high_resolution_clock::now();
