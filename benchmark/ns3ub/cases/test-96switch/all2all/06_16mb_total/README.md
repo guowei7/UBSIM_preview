@@ -2,5 +2,5 @@
 
 沿用 `集合通信/all2all/06_16mb_total` 的流量：512 节点、每个发送端总预算 **16 MiB**，均分给 511 个远端节点，每流 32,832 B。
 
-- 拓扑：`topoexample/switch92`（512 个 DEVICE node，每 node 8 口；64 Leaf + 32 Spine，共 96 台交换机）
+- 拓扑：`topoexample/switch96`（512 个 DEVICE node，每 node 8 口；64 Leaf + 32 Spine，共 96 台交换机）
 - `transport_channel.csv` 按各节点端口数轮询分配 TP 端口（`portId = tpn % portNum`）

@@ -1,4 +1,4 @@
-# switch92
+# switch96
 
 - 512 个 DEVICE node，node `0..511`，每个 `portNum=8`。
 - 每两个 node 组成一个逻辑 device：`(2d, 2d+1)`，共 256 个逻辑 device。

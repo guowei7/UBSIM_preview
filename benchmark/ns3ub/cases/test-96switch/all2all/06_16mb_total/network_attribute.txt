@@ -1,1 +1,1 @@
-../../../topoexample/switch92/network_attribute.txt
+../../../topoexample/switch96/network_attribute.txt
