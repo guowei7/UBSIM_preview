@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run all 30 Lingqu cases with a bounded number of parallel simulations."""
+"""Run all 30 cases from a benchmark catalog with a bounded number of parallel simulations."""
 
 from __future__ import annotations
 
@@ -19,7 +19,8 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "benchmark/ns3ub/cases/集合通信"
+CASES_ROOT = ROOT / "benchmark/ns3ub/cases"
+CATALOG = CASES_ROOT / "集合通信"
 RUNNER = ROOT / "scripts/run_ns3ub.py"
 INDEX_COLUMNS = (
     "case_id", "case_name", "topology_name", "topology_file", "case_dir", "result_dir",
@@ -52,9 +53,19 @@ class CaseResult:
     summary: dict
 
 
-def discover_cases() -> list[tuple[int, Path]]:
+def resolve_cases_dir(value: Path) -> Path:
+    value = value.expanduser()
+    candidates = ([value] if value.is_absolute()
+                  else [ROOT / value, Path.cwd() / value, CASES_ROOT / value])
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate.resolve()
+    raise ValueError(f"case directory does not exist: {value}")
+
+
+def discover_cases(catalog: Path) -> list[tuple[int, Path]]:
     cases = {}
-    for traffic in CATALOG.glob("**/[0-9][0-9]_*/traffic.csv"):
+    for traffic in catalog.glob("**/[0-9][0-9]_*/traffic.csv"):
         case = traffic.parent
         case_id = int(case.name.split("_", 1)[0])
         cases[case_id] = case
@@ -267,10 +278,10 @@ def write_index(results: list[CaseResult], path: Path) -> None:
             ))
 
 
-def resolve_resume_dir(value: str) -> Path:
+def resolve_resume_dir(value: str, catalog: Path) -> Path:
     if value == "latest":
         directories = sorted(
-            path for path in (CATALOG / "summary_result").glob("runs_summary_*")
+            path for path in (catalog / "summary_result").glob("runs_summary_*")
             if path.is_dir()
         )
         if not directories:
@@ -278,7 +289,7 @@ def resolve_resume_dir(value: str) -> Path:
         return directories[-1]
     candidate = Path(value).expanduser()
     if not candidate.is_dir():
-        alternative = CATALOG / "summary_result" / value
+        alternative = catalog / "summary_result" / value
         if alternative.is_dir():
             candidate = alternative
     if not candidate.is_dir():
@@ -293,13 +304,17 @@ def raise_keyboard_interrupt(signum, frame):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=2, help="parallel simulations (default: 2)")
+    parser.add_argument("--cases-dir", type=Path, default=CATALOG, metavar="CASES_DIR",
+                        help="case catalog directory (default: benchmark/ns3ub/cases/集合通信; "
+                             "e.g. benchmark/ns3ub/cases/test-192switch or test-192switch)")
     parser.add_argument("--timeout", type=float, help="wall-clock timeout per case in seconds")
     parser.add_argument("--mtp-threads", type=int, default=0,
                         help="MTP worker threads per simulation (0/1 disables, >=2 enables MTP)")
     parser.add_argument("--index", type=Path,
                         help="result index CSV path (default: <summary_result>/runs_summary_<time>/runs_summary.csv)")
     parser.add_argument("--resume", nargs="?", const="latest", metavar="SUMMARY_DIR",
-                        help="resume an interrupted run (default: latest summary_result directory)")
+                        help="resume an interrupted run (default: latest summary_result "
+                             "directory under --cases-dir)")
     parser.add_argument("--skip-failed", "--ignore-failed", action="store_true",
                         dest="skip_failed",
                         help="with --resume, skip previously failed cases and run unstarted cases")
@@ -321,14 +336,15 @@ def main() -> int:
         parser.error(f"missing runner: {RUNNER}")
 
     try:
-        cases = discover_cases()
+        cases_dir = resolve_cases_dir(args.cases_dir)
+        cases = discover_cases(cases_dir)
     except ValueError as error:
         parser.error(str(error))
 
     resume_dir = None
     if args.resume is not None:
         try:
-            resume_dir = resolve_resume_dir(args.resume)
+            resume_dir = resolve_resume_dir(args.resume, cases_dir)
         except ValueError as error:
             parser.error(str(error))
     if resume_dir is not None:
@@ -336,7 +352,7 @@ def main() -> int:
         stamp = summary_dir.name
     else:
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        summary_dir = CATALOG / "summary_result" / f"runs_summary_{stamp}"
+        summary_dir = cases_dir / "summary_result" / f"runs_summary_{stamp}"
         summary_dir.mkdir(parents=True, exist_ok=True)
     progress_path = summary_dir / "progress.json"
     index = args.index or summary_dir / "runs_summary.csv"
@@ -419,8 +435,8 @@ def main() -> int:
                 succeeded = sum(1 for result in results.values() if is_success(result))
                 print(f"已中断：已成功 {succeeded}/{len(cases)}，进度保存在 "
                       f"{display_path(progress_path)}", flush=True)
-                print(f"续跑命令：python3 {display_path(Path(__file__).resolve())} --resume "
-                      f"{display_path(summary_dir)}", flush=True)
+                print(f"续跑命令：python3 {display_path(Path(__file__).resolve())} --cases-dir "
+                      f"{display_path(cases_dir)} --resume {display_path(summary_dir)}", flush=True)
             else:
                 failures = [result for result in results.values() if not is_success(result)]
                 elapsed_total = time.monotonic() - started if "started" in locals() else 0.0
